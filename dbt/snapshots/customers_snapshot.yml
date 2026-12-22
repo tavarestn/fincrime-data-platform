@@ -1,0 +1,8 @@
+snapshots:
+  - name: customers_snapshot
+    relation: ref('stg_customers')
+    description: Slowly changing history (SCD type 2) of each customer's risk rating, segment and country.
+    config:
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: updated_at

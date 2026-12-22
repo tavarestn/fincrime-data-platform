@@ -1,0 +1,26 @@
+name: fincrime
+version: "1.0.0"
+config-version: 2
+profile: fincrime
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+vars:
+  ds: "2026-12-01"          # business date being processed (set by the orchestrator)
+  lake: "../data/lake"      # root of the Parquet lake (set by the orchestrator)
+
+models:
+  fincrime:
+    staging:
+      +schema: silver
+    marts:
+      +schema: gold
+seeds:
+  fincrime:
+    +schema: reference
+snapshots:
+  fincrime:
+    +schema: silver

@@ -1,0 +1,6 @@
+dbt-core>=1.12,<1.13
+dbt-duckdb>=1.12,<1.13
+duckdb>=2.0
+pandas>=2.2
+pyarrow>=17
+pytest>=8

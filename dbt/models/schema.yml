@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: Typed, de-duplicated transactions converted to BRL (silver).
+    columns:
+      - name: txn_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: amount_brl
+        data_tests: [not_null]
+      - name: txn_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pix_in, pix_out, card, transfer_out, deposit]
+      - name: currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [BRL, USD, EUR]
+
+  - name: stg_customers
+    description: The customer table for the business date (silver).
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: risk_rating
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [low, medium, high]
+
+  - name: fct_transactions
+    description: Transactions with the customer's risk rating at transaction time (gold).
+    columns:
+      - name: txn_id
+        data_tests: [unique, not_null]
+      - name: customer_risk_at_txn
+        description: Must always resolve. A null means the point-in-time join broke.
+        data_tests: [not_null]
+
+  - name: mart_alerts
+    description: Explainable AML alerts (gold).
+    columns:
+      - name: alert_id
+        data_tests: [unique, not_null]
+      - name: rule
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [STRUCTURING, HIGH_RISK_CORRIDOR]
+
+  - name: mart_daily_kpis
+    description: Daily volumes, data quality signals and alert counts (gold).
+    columns:
+      - name: ds
+        data_tests: [unique, not_null]

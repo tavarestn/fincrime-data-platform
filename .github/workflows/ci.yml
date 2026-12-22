@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit and end-to-end tests (7 daily runs)
+        run: pytest -q
+      - name: Two-week backfill
+        run: PYTHONPATH=src python -m fdp --start 2026-12-01 --end 2026-12-14
+
+  airflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-airflow.txt
+      - name: DAG parses and is wired correctly
+        run: pytest -q tests/test_dag.py
+      - name: Run the DAG for one business date in a real Airflow
+        env:
+          AIRFLOW_HOME: ${{ runner.temp }}/airflow
+          AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/dags
+          AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+        run: |
+          airflow db migrate
+          airflow dags test fincrime_daily 2026-12-01 | tee run.log
+          grep -q "5/5 quality checks passed" run.log
