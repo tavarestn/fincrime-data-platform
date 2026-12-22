@@ -1,6 +1,7 @@
 # Fincrime Data Platform
 
 ![tests](https://github.com/tavarestn/fincrime-data-platform/actions/workflows/ci.yml/badge.svg)
+[![daily run](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tavarestn/fincrime-data-platform/main/runs/badge.json)](runs/history.csv)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![airflow](https://img.shields.io/badge/orchestration-Airflow%203-017CEE)
 ![dbt](https://img.shields.io/badge/transform-dbt-FF694B)
@@ -14,6 +15,13 @@ uses it, and Airflow runs it all with safe backfills.**
 Compliance teams depend on data that arrives late, twice, or half empty. An alert built on that data
 is only as good as the pipeline under it. This project is the pipeline: it shows how to take a messy
 daily feed and turn it into tables an AML analyst can trust, and how to prove it each day.
+
+| | |
+|---|---|
+| **Problem** | AML alerts are only as reliable as the daily feed under them, and real feeds arrive late, twice or half empty. |
+| **Solution** | Bronze Parquet lake, dbt silver and gold with SCD2 customer history, a blocking quality gate and an Airflow DAG with safe backfills. |
+| **Result** | 56 of 56 planted scenarios found, 70 of 70 daily checks passed in a 14-day backfill, about 45 s on a laptop. |
+| **Running now** | The pipeline runs **every business day** on GitHub Actions; each result is logged in [runs/history.csv](runs/history.csv). |
 
 > All data is **synthetic** and generated with a fixed seed. No real customer or transaction is used.
 > This is a personal project and is not affiliated with any employer.
