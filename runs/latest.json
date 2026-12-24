@@ -1,11 +1,11 @@
 {
-  "ds": "2026-12-22",
-  "run_at_utc": "2026-12-23 16:51",
-  "transactions": 2206,
+  "ds": "2026-12-23",
+  "run_at_utc": "2026-12-24 16:49",
+  "transactions": 1916,
   "alerts": 4,
-  "late_share": 0.01,
-  "missing_country_share": 0.0032,
+  "late_share": 0.0094,
+  "missing_country_share": 0.0063,
   "checks_passed": 5,
   "checks_total": 5,
-  "seconds": 22
+  "seconds": 16
 }
